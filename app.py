@@ -18,7 +18,7 @@ st.warning(
 )
 
 if not MODEL_PATH.exists():
-    st.error("The model file is missing. Run `python train_model.py` first.")
+    st.error("The model file is missing. Run python train_model.py first.")
     st.stop()
 
 with MODEL_PATH.open("rb") as f:
@@ -63,6 +63,6 @@ metric_cols[0].metric("Baseline MAE", f"{metrics['baseline_mae_m_s']:.2f} m/s")
 metric_cols[1].metric("Forest MAE", f"{metrics['forest_mae_m_s']:.2f} m/s")
 metric_cols[2].metric("Forest R²", f"{metrics['forest_r2']:.2f}")
 st.caption(
-    f"Validation used {bundle['validation_split']}. Training used {bundle['training_sections']} "
+    f"Validation used {metrics['validation_split']}. Training used {bundle['training_sections']} "
     "100 m sections from one trip. Results may not transfer to another trip, vehicle, road, or conditions."
 )
