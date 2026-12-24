@@ -77,7 +77,7 @@ cap = st.number_input("Scenario speed ceiling (km/h)", 5.0, 120.0, 40.0, 5.0, he
 def show(profile, title, elev_col):
     profile = profile.copy()
     profile["scenario_speed_target_km_h"] = np.minimum(profile["model_estimated_speed_km_h"], cap)
-    st.subheader(title)
+    st.subheader(title); st.metric("Median model speed suggestion", f"{profile['model_estimated_speed_km_h'].median():.1f} km/h")
     st.line_chart(profile.set_index("distance_km")[[elev_col]], y_label="Smoothed elevation (m)")
     speed_cols = ["model_estimated_speed_km_h", "scenario_speed_target_km_h"]
     if "speed_m_s" in profile:
@@ -85,7 +85,7 @@ def show(profile, title, elev_col):
         speed_cols.insert(0, "recorded_speed_km_h")
     if "recorded_speed_km_h" in profile: speed_cols.insert(0, "recorded_speed_km_h") if speed_cols[0] != "recorded_speed_km_h" else None
     view = profile.set_index("distance_km")[list(dict.fromkeys(speed_cols))].copy()
-    view = view.rename(columns={"recorded_speed_km_h":"Recorded speed (km/h)", "model_estimated_speed_km_h":"Model estimate (km/h)", "scenario_speed_target_km_h":"Scenario target (km/h)"})
+    view = view.rename(columns={"recorded_speed_km_h":"Recorded speed (km/h)", "model_estimated_speed_km_h":"Model speed suggestion (km/h)", "scenario_speed_target_km_h":"Scenario target (km/h)"})
     st.line_chart(view, y_label="Speed (km/h)")
     with st.expander("View section data"): st.dataframe(profile, use_container_width=True)
 
